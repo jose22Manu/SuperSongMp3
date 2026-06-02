@@ -1,0 +1,265 @@
+
+/* Contenedor que envuelve la lista y la zona de la derecha */
+.ListaCanciones {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; /* Empuja la lista a la izquierda y las carpetas a la derecha */
+    align-items: flex-start;
+    width: 100%;
+    gap: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Lista de canciones (60% del ancho) */
+.Songs-List {
+    width: 60%;
+    height: 500px;
+    background-color: #323232;
+    color: #fff;
+    font-weight: 500;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+/* ============================
+   ZONA DE CARPETAS Y BOTONES (Derecha)
+   ============================ */
+
+/* Corregimos el contenedor intermedio que te rompía el diseño */
+.carpetasReproduccion {
+    width: 35%; /* Ocupa el espacio restante de la derecha */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+/* El contenedor interno de los botones ahora se posiciona de forma natural */
+.buttonsADD {
+    display: flex;
+    flex-direction: row; /* Ponemos los botones en fila, uno al lado del otro */
+    gap: 12px;
+    justify-content: flex-start; /* Alineados al inicio de su zona */
+    width: 100%;
+    /* ¡Eliminado por completo cualquier absolute o right que los saque de la app! */
+}
+
+
+.titulo{
+    display: flex;
+    flex-direction: row;
+     justify-content: center;
+    align-items: center;
+}
+
+.titulo img {
+    border-radius: 100%;
+    width: 60px;
+    height: 60px;
+   
+}
+
+.btnControl{
+
+    width: 48px;
+    height: 48px;
+    border-radius: 100%;
+    background-color: #1ed760; /* gris  Spotify */
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    transition: transform 0.15s ease, background 0.2s ease;
+
+}
+
+
+
+
+
+/* Cada canción */
+.songdata{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: #1e1e1e;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+    width: 89%;
+    height:90px;
+    /* overflow: hidden; */
+
+}
+.songdata p {
+    width:200px;
+    height: 80px;
+}
+
+.songdata:hover{
+    background-color: #2a2a2a;     /* Hover tipo Spotify */
+}
+
+
+/* ============================
+   PLAYER CONTROLLER
+   ============================ */
+.player-controler{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width:100%;
+    background-color: #181818;     /* Fondo Spotify player */
+    align-items: center;
+    padding: 20px;
+    border-radius: 10px;
+    gap: 10px;
+    position: absolute;
+    bottom: 0px;
+}
+
+.buttons{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+
+/* ============================
+   SLIDER (Timeline) Spotify
+   ============================ */
+.timeline-input{
+  -webkit-appearance: none;
+  width: 220px;
+  height: 4px;
+  background: #535353;
+  border-radius: 2px;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+/* Track */
+.timeline-input::-webkit-slider-runnable-track{
+  height: 4px;
+  background: #535353;
+  border-radius: 2px;
+}
+
+/* Thumb */
+.timeline-input::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  background: #1DB954; /* Verde Spotify */
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -5px;
+  transition: transform 0.1s ease;
+}
+
+.timeline-input::-webkit-slider-thumb:hover{
+  transform: scale(1.2);
+}
+
+/* Firefox */
+.timeline-input::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  background: #1DB954;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.timeline-input::-moz-range-track {
+  height: 4px;
+  background: #535353;
+  border-radius: 2px;
+}
+
+
+/* ============================
+   BODY GENERAL
+   ============================ */
+body{
+    background-color: #121212;
+    color: #b3b3b3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 100%;
+}
+
+
+/* BARRA SLIDER */
+
+/* Scrollbar contenedor */
+::-webkit-scrollbar {
+    width: 8px;              /* grosor */
+}
+
+/* Fondo del scrollbar */
+::-webkit-scrollbar-track {
+    background: #121212;     /* fondo oscuro Spotify */
+}
+
+/* Barra deslizadora */
+::-webkit-scrollbar-thumb {
+    background: #535353;     /* gris Spotify */
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+/* Hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #1DB954;     /* verde Spotify */
+}
+
+/* 🦊 Firefox */
+
+/* Grosor */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #535353 #121212; /* thumb | track */
+}
+
+
+
+/* BOTON ESCANEAR 📂*/
+
+
+.btn-escanear , .btn , .btn-agregarLista{
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #4e4e4e; /* gris  Spotify */
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    transition: transform 0.15s ease, background 0.2s ease;
+    /* position: relative; */
+    z-index: 2;
+    
+}
+
+/* Hover */
+.btn-escanear:hover , .btn:hover{
+    background-color: #1ed760; /* verde más brillante */
+    transform: scale(1.08);
+}
+
+/* Click */
+.btn-escanear:active ,  .btn:active{
+    transform: scale(0.95);
+}

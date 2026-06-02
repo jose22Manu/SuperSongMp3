@@ -1,0 +1,57 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url(../assets/fondoapp.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center; /* Asegura que el fondo esté centrado */
+    
+    /* Corrección de dimensiones */
+    min-height: 100vh; /* Usa min-height en lugar de width para cubrir la pantalla */
+    margin: 0;
+    
+    /* Activación de Flexbox */
+    display: flex; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Centra el contenido horizontalmente */
+    
+    padding: 20px;
+    color: rgb(255, 22, 150);
+    text-shadow: 0 0 2px black;
+    overflow: hidden;
+}
+
+.inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: hsla(330, 100%, 78%, 0.89);
+    width: 100%; /* Responsivo: ocupa el ancho disponible... */
+    max-width: 400px; /* ...pero no más de 400px */
+    height: 400px;
+    border-radius: 20px;
+    /* margin: 0 auto;  Ya no es estrictamente necesario si el body es flex */
+}
+
+h1 {
+    color: white;
+    margin-bottom: 20px; /* Espaciado extra */
+}
+
+.button-custom {
+    background: white;
+    padding: 10px 20px; /* Un poco más de aire a los lados */
+    border-radius: 20px;
+    border: 2px solid #ff69b4;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.5s;
+    font-weight: bold;
+}
+
+.button-custom:hover {
+    background: #ff69b4;
+    color: white;
+    transform: scale(1.05); /* Efecto visual extra opcional */
+}

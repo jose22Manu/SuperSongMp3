@@ -1,0 +1,17 @@
+{
+  "name": "repruductormp3elect_js",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/main/main.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start" : "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^42.0.1"
+  }
+}
